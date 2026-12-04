@@ -10,10 +10,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] List<GameObject> enemies, coins;
     [SerializeField] TextMeshProUGUI playerScoreText;
     [SerializeField] GameObject patrollerPrefab, followerPrefab, coinPrefab;
+    GameOverScreen gameOverScreenScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     //so instead of instantiating prefabs that are ready made, ill instantiate them and THEN add the component
     void Start()
     {
+        gameOverScreenScript = FindFirstObjectByType<GameOverScreen>();
         StartGame();
     }
 
@@ -24,9 +26,9 @@ public class GameManager : MonoBehaviour
         int Patrollers, Followers, Coins;
 
         //we get random numbers per enemy
-        Patrollers = UnityEngine.Random.Range(20, 25);
-        Followers = UnityEngine.Random.Range(2, 3);
-        Coins = UnityEngine.Random.Range(20, 30);
+        Patrollers = UnityEngine.Random.Range(35, 50);
+        Followers = UnityEngine.Random.Range(4, 6);
+        Coins = UnityEngine.Random.Range(50, 70);
 
         //three for loops ;-;
         //all make different things to make the game
@@ -93,7 +95,7 @@ public class GameManager : MonoBehaviour
         //hear me out
         if (score >= maxScore)
         {
-            GameObject.FindFirstObjectByType<GameOverScreen>().EndGame(true, score, maxScore);
+            gameOverScreenScript.EndGame(true, score, maxScore);
         }
     }
 

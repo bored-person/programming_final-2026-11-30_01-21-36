@@ -12,11 +12,16 @@ public class GameOverScreen : MonoBehaviour
 
     //this one is for the game over screen
     [SerializeField] GameObject gameOverHolderObject;
+    GameManager gameManager;
+    private void Start()
+    {
+        gameManager = GameObject.FindFirstObjectByType<GameManager>();
+    }
     public void EndGame(bool hasWon, int finalScore, int maxScore)
     {
         //yayyyyyyyyy
         //basic stuff, we stored the entire game into an object and the menu into another
-        GameObject.FindFirstObjectByType<GameManager>().DestroyAllObjectInLists();
+        gameManager.DestroyAllObjectInLists();
         gameHolderObject.SetActive(false);
         gameOverHolderObject.SetActive(true);
         if (hasWon)

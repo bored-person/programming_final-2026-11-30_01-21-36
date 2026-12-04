@@ -2,6 +2,10 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/*
+ * this one is chaser enemy by the way, under a different name 
+*/
+
 public class FollowerEnemy : BaseEnemy
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created\
@@ -11,11 +15,11 @@ public class FollowerEnemy : BaseEnemy
     {
         //pasted the check here :P
         //middle point is (0f, 0.5f, 0f)
-        MovementSpeed = UnityEngine.Random.Range(1.5f, 4f);
+        MovementSpeed = UnityEngine.Random.Range(2.5f, 4f);
         health = UnityEngine.Random.Range(1, 3);
         damage = 1;
         transform.position = new Vector3(UnityEngine.Random.Range(-30f, 30f), 0.5f, UnityEngine.Random.Range(-30f, 30f));
-        while (Vector3.Distance(transform.position, middlePoint) < 6f)
+        while (Vector3.Distance(transform.position, middlePoint) < 8f)
         {
             //basically we just gonna repeat it until it gets out of the center point... XDA
             moveAwayFromCenter();
@@ -34,8 +38,11 @@ public class FollowerEnemy : BaseEnemy
     }
     void Start()
     {
+        player = FindFirstObjectByType<PlayerMovement>();
+        gameManager = FindFirstObjectByType<GameManager>();
         t = GetComponent<Transform>();
-        target = GameObject.FindFirstObjectByType<PlayerMovement>().GetComponent<Transform>();
+        //ok it has to be here
+        target = player.gameObject.GetComponent<Transform>();
         rb = GetComponent<Rigidbody>();
     }
 

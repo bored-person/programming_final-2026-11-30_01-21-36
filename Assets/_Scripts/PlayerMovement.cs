@@ -28,10 +28,14 @@ public class PlayerMovement : MonoBehaviour
     const string EnemyTag = "Enemy";
 
     [SerializeField] TextMeshProUGUI healthText;
+    GameManager gameManager;
+    GameOverScreen gameOverScreenScript;
 
 
     void Start()
     {
+        gameOverScreenScript = FindFirstObjectByType<GameOverScreen>();
+        gameManager = FindFirstObjectByType<GameManager>();
         rb = GetComponent<Rigidbody>();
 
         //we update the health text because we want the code to be more flexible and we want the health to initially change based on how high the player's health is
@@ -68,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 spawnPos = transform.position;
         //i want the y to be only 0.5
         spawnPos.y = 0.5f;
-        GameObject p = Instantiate<GameObject>(projectilePrefab, spawnPos, Quaternion.identity);
+        GameObject p = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
         p.AddComponent<PlayerProjectile>();
 
         //basically shoot towards is updatd if the movement magnitude is greator than 0 and should allow us to keep shooting where we were aiming at previously
@@ -82,8 +86,8 @@ public class PlayerMovement : MonoBehaviour
         if (health <= 0)
         {
             //get score info then pass it along to EndGame of game over screen
-            int[] scoreInfo = FindFirstObjectByType<GameManager>().GetScoreInfo();
-            FindFirstObjectByType<GameOverScreen>().EndGame(false, scoreInfo[0], scoreInfo[1]);
+            int[] scoreInfo = gameManager.GetScoreInfo();
+            gameOverScreenScript.EndGame(false, scoreInfo[0], scoreInfo[1]);
         }
         //this runs only if the player does not die
         UpdateHealthText();

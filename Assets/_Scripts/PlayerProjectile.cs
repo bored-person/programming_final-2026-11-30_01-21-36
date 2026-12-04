@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerProjectile : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    const string WallTag = "Wall";
     Vector3 moveDirection;
     float speed = 0.5f;
     void Awake()

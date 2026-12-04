@@ -12,7 +12,7 @@ public class Coin : MonoBehaviour
         transform.position = new Vector3(UnityEngine.Random.Range(-30f, 30f), 1f, UnityEngine.Random.Range(-30f, 30f));
         //random value
         value = UnityEngine.Random.Range(1, 3);
-        while (Vector3.Distance(transform.position, Vector3.up) < 6f)
+        while (Vector3.Distance(transform.position, Vector3.up) < 8f)
         {
             //basically we just gonna repeat it until it gets out of the center point... XD
             moveAwayFromCenter();

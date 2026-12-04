@@ -3,13 +3,15 @@ using UnityEngine;
 public class BaseEnemy : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    const string ProjectileTag = "Projectile;";
+    const string ProjectileTag = "Projectile";
     public float MovementSpeed;
     public int health;
     public int damage;
     //ok so middle point is for checking if the enemy is too close to the player when spawning into the game
     public Vector3 middlePoint { get; private set; } = new Vector3(0f, 0.5f, 0f);
     public Rigidbody rb;
+    public PlayerMovement player;
+    public GameManager gameManager;
     //this reminds me of java YAYYYYYYY I LOVE JAVA OH MY GOD AJGJDSGHJSBUGKJHSFHKBGF
     public BaseEnemy(float moveSpeed, int health, int damage)
     {
@@ -40,7 +42,7 @@ public class BaseEnemy : MonoBehaviour
         if (health == 0)
         {
             //we dont want to have it still in the list
-            FindFirstObjectByType<GameManager>().RemoveEnemyFromList(this);
+            gameManager.RemoveEnemyFromList(this);
             Destroy(gameObject);
         }
     }

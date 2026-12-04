@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 433.55, y: -254}
+  m_AnchoredPosition: {x: 433.55, y: -302.47}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &23107064
@@ -670,7 +670,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -409.2, y: -254.1}
+  m_AnchoredPosition: {x: -409.2, y: -302.47}
   m_SizeDelta: {x: 255, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &510360629
@@ -928,11 +928,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19ac41637be9d4348b46037786fefbc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 14
+  speed: 8
   projectilePrefab: {fileID: 4840959653047493501, guid: a2943c434ca022140bd505433b2fc591, type: 3}
   health: 10
   maxHealth: 10
-  projectileCooldown: 0.25
+  projectileCooldown: 0.2
   damageTakenCooldown: 0.5
   healthText: {fileID: 23107064}
 --- !u!1 &622014559

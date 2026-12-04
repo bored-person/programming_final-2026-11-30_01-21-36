@@ -13,7 +13,7 @@ public class CameraFollow : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         //we wanna move towards the game object every frame
         //pretty simple stuff
