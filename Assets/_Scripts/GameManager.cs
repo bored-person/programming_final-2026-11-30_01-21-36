@@ -26,8 +26,8 @@ public class GameManager : MonoBehaviour
         int Patrollers, Followers, Coins;
 
         //we get random numbers per enemy
-        Patrollers = UnityEngine.Random.Range(35, 50);
-        Followers = UnityEngine.Random.Range(4, 6);
+        Patrollers = UnityEngine.Random.Range(50, 75);
+        Followers = UnityEngine.Random.Range(7, 10);
         Coins = UnityEngine.Random.Range(50, 70);
 
         //three for loops ;-;
